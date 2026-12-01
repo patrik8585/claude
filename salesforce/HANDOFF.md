@@ -1,6 +1,6 @@
 # Handoff – HCP Congress (consenso e presenze ai congressi)
 
-Stato al 10 novembre 2026. Questo file serve per riprendere il lavoro, da soli o in una nuova sessione Claude.
+Stato al 1 dicembre 2026. Questo file serve per riprendere il lavoro, da soli o in una nuova sessione Claude.
 I dettagli tecnici completi (deploy, setup UI, checklist di test, regole di matching) sono nel [README](README.md):
 qui c'è il quadro d'insieme, lo stato e cosa resta da fare.
 
@@ -30,7 +30,8 @@ Repository GitHub `patrik8585/claude`. **`main` non contiene ancora il codice**:
 
 | Branch | PR | Contenuto |
 |---|---|---|
-| `claude/brave-ride-p495qv` | [#1](https://github.com/patrik8585/claude/pull/1) | **Il progetto**: mockup cliccabile (`index.html`) + progetto SFDX (`salesforce/`). È il branch da cui fare deploy e su cui continuare |
+| `claude/practical-mayer-nykakb` | [#5](https://github.com/patrik8585/claude/pull/5) | **Il più recente, da qui si continua**: tutto #1 e #4, più le registrazioni kiosk / QR aperte nella ricerca del rep e il bonus "già presente al congresso" nel matching |
+| `claude/brave-ride-p495qv` | [#1](https://github.com/patrik8585/claude/pull/1) | Il progetto: mockup cliccabile (`index.html`) + progetto SFDX (`salesforce/`) |
 | `claude/blissful-archimedes-mzqw8i` | [#4](https://github.com/patrik8585/claude/pull/4) | Questo handoff, sopra #1 |
 | `claude/friendly-curie-xh28ns` | [#3](https://github.com/patrik8585/claude/pull/3) | Presentazione `slides/France_CBU_Congress_Solution.pptx` (soluzione per la CBU Francia) |
 | `claude/laughing-noether-4mvy21` | [#2](https://github.com/patrik8585/claude/pull/2) | Altro progetto (account page / CR Insight), **non** riguarda i congressi |
@@ -74,7 +75,7 @@ Non so se questi ultimi sono già nell'org: se non ricordi di averli deployati, 
 ```bash
 git clone https://github.com/patrik8585/claude.git
 cd claude
-git checkout claude/brave-ride-p495qv
+git checkout claude/practical-mayer-nykakb
 cd salesforce
 
 sf org login web --alias dev-consent --instance-url https://login.salesforce.com --set-default
@@ -93,8 +94,8 @@ Script utili (`sf apex run --file scripts/apex/<nome> --target-org dev-consent`)
 Parti che non si deployano e vanno fatte a mano nel Setup: email/deliverability, sito pubblico e sito per i rep,
 utenti, rename Contact/Account, navigazione dell'app (README §4).
 
-**Con Claude**: apri una sessione sul repository `patrik8585/claude`, branch `claude/brave-ride-p495qv`, e parti da:
-> Leggi `salesforce/HANDOFF.md` e `salesforce/README.md`. Lavoriamo sul progetto congressi in `salesforce/`.
+**Con Claude**: apri una sessione sul repository `patrik8585/claude`, branch `claude/practical-mayer-nykakb`, e parti da:
+> Leggi `salesforce/HANDOFF.md`, `salesforce/SCENARIOS.md` e `salesforce/README.md`. Lavoriamo sul progetto congressi in `salesforce/`.
 > [cosa vuoi fare]
 
 Claude non ha accesso all'org: scrive e controlla il codice, tu fai deploy e test e gli incolli gli errori.
@@ -129,3 +130,10 @@ Claude non ha accesso all'org: scrive e controlla il codice, tu fai deploy e tes
 - Therapeutic area: mostrarla anche sul record HCP / nei report, se serve al business.
 - Sostituire "Simulate sync" con l'integrazione Gigya reale (T3).
 - Portare la soluzione in un'org vera (sandbox): licenze, siti, mittente email di produzione.
+
+## 6. Casistiche di identificazione HCP (novembre 2026)
+
+Il processo target (Rep 1–4, Kiosk A–D, Validation Request a OneKey), le risposte del business ai casi limite,
+la domanda aperta a OneKey e le decisioni ancora da prendere sono in **[SCENARIOS.md](SCENARIOS.md)**.
+La presentazione per il business (template Danone / Pitcher, v4) è fuori dal repository, nella cartella locale
+`presentazioni/`.
